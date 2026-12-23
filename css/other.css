@@ -33,15 +33,20 @@
 /* 倒數計時 E */
 
 /* 收合按鈕 S */
+/* clip-path 收合：圖片不變形
+   --ratio = 圖高 / 圖寬 (百分比)，margin 的 % 是參照容器寬度，剛好等於圖片高度 */
 .close_img {
+    --ratio: 26.6%;
     width: 100%;
-    max-height: 0;
-    transition: max-height .8s cubic-bezier(1, 0.2, 0.2, 1);
-    overflow: hidden;
+    clip-path: inset(0 0 100% 0);
+    margin-bottom: calc(var(--ratio) * -1);
+    transition: clip-path .5s cubic-bezier(.4, 0, .2, 1), margin-bottom .5s cubic-bezier(.4, 0, .2, 1);
+    will-change: clip-path, margin-bottom;
 }
 
-.show {
-    max-height: 5000px;
+.close_img.show {
+    clip-path: inset(0 0 0 0);
+    margin-bottom: 0;
 }
 /* 收合按鈕 E */
 

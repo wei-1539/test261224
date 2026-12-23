@@ -51,5 +51,11 @@ a {
     margin: 0 auto;
     
 }
+.bg_14_25{
+    background-image: url(../images/BG/question_bg.png);
+    background-size: cover;
+    background-position: top center;
+    background-repeat: no-repeat;
+}
 
 /* 定位 */
