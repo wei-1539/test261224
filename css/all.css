@@ -380,19 +380,6 @@ a {
   display: none !important;
 }
 
-.thing03-1 {
-  width: 67.3%;
-  top: 82%;
-  left: 16%;
-  filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.35));
-}
-
-.thing03-1 .light {
-  -webkit-mask: url("../images/offerbtn.png") no-repeat center center;
-  mask: url("../images/offerbtn.png") no-repeat center center;
-  -webkit-mask-size: contain;
-  mask-size: contain;
-}
 .thing26-1 {
   width: 67.3%;
   top: 82%;
