@@ -16,31 +16,14 @@
     <!--icon-->
     <link rel="shortcut icon" href="icon圖片">
 
+    <!-- 首屏主圖先抓，不要等 JS -->
+    <link rel="preload" as="image" href="./images/BG/bg_01.webp" fetchpriority="high">
 
     <!-- 【外部套件】CSS導入 S -->
     <!-- Google Fonts：Noto Serif TC（nav 明體） -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@500;700&display=swap" rel="stylesheet">
-    <!-- jquery -->
-    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
-    <!-- /*畫面跳到指定位置*/ -->
-    <script>
-        $(document).ready(function () {
-            $("a.scrollLink").click(function (event) {
-                event.preventDefault();
-                $("html, body").animate(
-                    {
-                        /* 0 可以替換 $("class名稱(要記得加.)").height() 【header有需要固定在最上方時 使用這個👇】*/
-                        scrollTop: $($(this).attr("href")).offset().top - $("nav").height(),
-                        // 【header不用固定在最上方時 使用這個👇】
-                        // scrollTop: $($(this).attr("href")).offset().top - 0,
-                    },
-                    400
-                );
-            });
-        });
-    </script>
     <!-- AOS -->
     <link rel="stylesheet" href="https://unpkg.com/aos@2.3.1/dist/aos.css" />
     <!-- Link Swiper's CSS -->
@@ -100,94 +83,89 @@
     <main class="wrap">
         <section class="bg bg_01">
             <div class="container relative">
-                <img class="lazy" data-src="./images/BG/bg_01.png" width="1000" height="1894">
-                <img class="lazy absolute thing01-1" data-src="images/thing01-1.png" width="471" height="187"
-                    src="./images/thing01-1.png">
-                <img class="lazy absolute thing01-2" data-src="images/thing01-2.png" width="873" height="235"
-                    src="./images/thing01-2.png">
-                <img class="lazy absolute thing01-3" data-src="images/thing01-3.png" width="192" height="192"
-                    src="./images/thing01-3.png">
-                <img class="lazy absolute thing01-4" data-src="images/thing01-4.png" width="192" height="192"
-                    src="./images/thing01-4.png">
-                <img class="lazy absolute thing01-5" data-src="images/thing01-5.png" width="192" height="192"
-                    src="./images/thing01-5.png">
-                <img class="lazy absolute thing01-6" data-src="images/thing01-6.png" width="192" height="192"
-                    src="./images/thing01-6.png">
-                <img class="lazy absolute thing01-7" data-src="images/thing01-7.png" width="163" height="519">
-                <img class="lazy absolute thing01-8" data-src="images/thing01-8.png" width="175" height="590">
+                <img src="./images/BG/bg_01.webp" width="1000" height="1894" fetchpriority="high" alt="">
+                <img class="absolute thing01-1" src="./images/thing01-1.png" width="471" height="187" alt="">
+                <img class="absolute thing01-2" src="./images/thing01-2.png" width="873" height="235" alt="">
+                <img class="absolute thing01-3" src="./images/thing01-3.png" width="192" height="192" alt="">
+                <img class="absolute thing01-4" src="./images/thing01-4.png" width="192" height="192" alt="">
+                <img class="absolute thing01-5" src="./images/thing01-5.png" width="192" height="192" alt="">
+                <img class="absolute thing01-6" src="./images/thing01-6.png" width="192" height="192" alt="">
+                <img class="absolute thing01-7" src="./images/thing01-7.png" width="163" height="519" alt="">
+                <img class="absolute thing01-8" src="./images/thing01-8.png" width="175" height="590" alt="">
             </div>
         </section>
         <!-- cta開始  -->
         <div id="ctaStart"></div>
         <section class="bg bg_02" id="sec_approach">
             <div class="container relative">
-                <img class="lazy" data-src="./images/BG/bg_02.png" width="1000" height="2279">
-                <img class="lazy absolute thing02-1" data-src="images/thing02-1.png" data-aos="fade-left" width="228"
-                    height="373" src="./images/thing02-1.png">
-                <img class="lazy absolute thing02-2" data-src="images/thing02-2.png" data-aos="fade-left"
-                    data-aos-delay="250" width="327" height="311" src="./images/thing02-2.png">
-                <img class="lazy absolute thing02-3" data-src="images/thing02-3.png" data-clip="left"
-                    data-clip-delay="0.25" width="797" height="276" src="./images/thing02-3.png">
-                <img class="lazy absolute thing02-4" data-src="images/thing02-4.png" data-aos="fade-up" width="234"
-                    height="495" src="./images/thing02-4.png">
-                <img class="lazy absolute thing02-5" data-src="images/thing02-5.png" data-aos="fade-up"
-                    data-aos-delay="150" width="234" height="495" src="./images/thing02-5.png">
-                <img class="lazy absolute thing02-6" data-src="images/thing02-6.png" data-aos="fade-up"
-                    data-aos-delay="300" width="235" height="495" src="./images/thing02-6.png">
-                <img class="lazy absolute thing02-7" data-src="images/thing02-7.png" data-aos="fade-up"
-                    data-aos-delay="450" width="234" height="495" src="./images/thing02-7.png">
+                <img src="./images/BG/bg_02.webp" width="1000" height="2279" loading="lazy" decoding="async" alt="">
+                <img class="absolute thing02-1" src="./images/thing02-1.png" data-aos="fade-left" width="228"
+                    height="373" loading="lazy" decoding="async" alt="">
+                <img class="absolute thing02-2" src="./images/thing02-2.png" data-aos="fade-left"
+                    data-aos-delay="250" width="327" height="311" loading="lazy" decoding="async" alt="">
+                <img class="absolute thing02-3" src="./images/thing02-3.png" data-clip="left"
+                    data-clip-delay="0.25" width="797" height="276" loading="lazy" decoding="async" alt="">
+                <img class="absolute thing02-4" src="./images/thing02-4.png" data-aos="fade-up" width="234"
+                    height="495" loading="lazy" decoding="async" alt="">
+                <img class="absolute thing02-5" src="./images/thing02-5.webp" data-aos="fade-up"
+                    data-aos-delay="150" width="234" height="495" loading="lazy" decoding="async" alt="">
+                <img class="absolute thing02-6" src="./images/thing02-6.png" data-aos="fade-up"
+                    data-aos-delay="300" width="235" height="495" loading="lazy" decoding="async" alt="">
+                <img class="absolute thing02-7" src="./images/thing02-7.png" data-aos="fade-up"
+                    data-aos-delay="450" width="234" height="495" loading="lazy" decoding="async" alt="">
             </div>
         </section>
         <section class="bg bg_03">
             <div class="container relative">
-                <img class="lazy" data-src="./images/BG/bg_03.png" width="1000" height="1771">
+                <img src="./images/BG/bg_03.webp" width="1000" height="1771" loading="lazy" decoding="async" alt="">
                 <a class="offerBtn absolute thing26-1 bounce"
                     href="https://attenir.com.tw/cart/update?updates%5B41569282195519%5D=1&return_to=/cart"
                     id="lnk_nav" pastr="LP名稱 EX:QQ01">
                     <div class="light">
-                        <img src="./images/offerbtn.png" width="673" height="193" alt="立即購買">
+                        <img src="./images/offerbtn.png" width="673" height="193" alt="立即購買" loading="lazy"
+                            decoding="async">
                     </div>
                 </a>
             </div>
         </section>
         <section class="bg bg_04">
             <div class="container relative">
-                <img class="lazy" data-src="./images/BG/bg_04.png" width="1000" height="2067">
-                <img class="lazy absolute thing04-1" data-src="images/thing04-1.png" data-aos="fade-down-left"
-                    width="479" height="260" src="./images/thing04-1.png">
-                <img class="lazy absolute thing04-2" data-src="images/thing04-2.png" data-aos="fade-down-right"
-                    data-aos-delay="150" width="437" height="260" src="./images/thing04-2.png">
-                <img class="lazy absolute thing04-3" data-src="images/thing04-3.png" data-aos="fade-down-left"
-                    data-aos-delay="300" width="531" height="286" src="./images/thing04-3.png">
+                <img src="./images/BG/bg_04.png" width="1000" height="2067" loading="lazy" decoding="async" alt="">
+                <img class="absolute thing04-1" src="./images/thing04-1.png" data-aos="fade-down-left"
+                    width="479" height="260" loading="lazy" decoding="async" alt="">
+                <img class="absolute thing04-2" src="./images/thing04-2.png" data-aos="fade-down-right"
+                    data-aos-delay="150" width="437" height="260" loading="lazy" decoding="async" alt="">
+                <img class="absolute thing04-3" src="./images/thing04-3.png" data-aos="fade-down-left"
+                    data-aos-delay="300" width="531" height="286" loading="lazy" decoding="async" alt="">
             </div>
         </section>
         <section class="bg bg_05" id="sec_feel">
             <div class="container relative">
-                <img class="lazy" data-src="./images/BG/bg_05.png" width="1000" height="1697">
-                <img class="lazy absolute thing05-1" data-src="images/thing05-1.png" data-aos="fade-down-left"
-                    width="231" height="230" src="./images/thing05-1.png">
-                <img class="lazy absolute thing05-2" data-src="images/thing05-2.png" data-aos="fade-left"
-                    data-aos-delay="150" width="231" height="230" src="./images/thing05-2.png">
-                <img class="lazy absolute thing05-3" data-src="images/thing05-3.png" data-aos="fade-left"
-                    data-aos-delay="300" width="230" height="230" src="./images/thing05-3.png">
-                <img class="lazy absolute thing05-4" data-src="images/thing05-4.png" data-aos="fade-up-left"
-                    data-aos-delay="450" width="231" height="230" src="./images/thing05-4.png">
+                <img src="./images/BG/bg_05.webp" width="1000" height="1697" loading="lazy" decoding="async" alt="">
+                <img class="absolute thing05-1" src="./images/thing05-1.png" data-aos="fade-down-left"
+                    width="231" height="230" loading="lazy" decoding="async" alt="">
+                <img class="absolute thing05-2" src="./images/thing05-2.png" data-aos="fade-left"
+                    data-aos-delay="150" width="231" height="230" loading="lazy" decoding="async" alt="">
+                <img class="absolute thing05-3" src="./images/thing05-3.png" data-aos="fade-left"
+                    data-aos-delay="300" width="230" height="230" loading="lazy" decoding="async" alt="">
+                <img class="absolute thing05-4" src="./images/thing05-4.png" data-aos="fade-up-left"
+                    data-aos-delay="450" width="231" height="230" loading="lazy" decoding="async" alt="">
             </div>
         </section>
         <section class="bg bg_06">
             <div class="container relative">
-                <img class="lazy" data-src="./images/BG/bg_06.png" width="1000" height="595">
-                <img class="lazy absolute thing06-1" data-src="images/thing06-1.png" width="768" height="93"
-                    src="./images/thing06-1.png">
-                <img class="lazy absolute thing06-left" data-clip="left" data-src="images/thing06-left.png" width="358"
-                    height="125" src="./images/thing06-left.png">
-                <img class="lazy absolute thing06-right" data-clip="left" data-clip-delay="0.3"
-                    data-src="images/thing06-right.png" width="348" height="125" src="./images/thing06-right.png">
+                <img src="./images/BG/bg_06.png" width="1000" height="595" loading="lazy" decoding="async" alt="">
+                <img class="absolute thing06-1" src="./images/thing06-1.png" width="768" height="93"
+                    loading="lazy" decoding="async" alt="">
+                <img class="absolute thing06-left" data-clip="left" src="./images/thing06-left.webp" width="358"
+                    height="125" loading="lazy" decoding="async" alt="">
+                <img class="absolute thing06-right" data-clip="left" data-clip-delay="0.3"
+                    src="./images/thing06-right.webp" width="348" height="125" loading="lazy" decoding="async" alt="">
             </div>
         </section>
         <section class="bg bg_07" id="sec_about">
             <div class="container relative">
-                <img class="lazy" data-src="./images/BG/bg_07.png" width="1000" height="1509">
+                <img src="./images/BG/bg_07.webp" width="1000" height="1509" loading="lazy" decoding="async" alt="">
 
                 <!-- 輪播圖 S -->
                 <div class="absolute thing07">
@@ -195,13 +173,16 @@
                         <div class="swiper-wrapper">
                             <!-- 自由編輯區 S：每張 slide 放一張完整卡片圖（1491x1371） -->
                             <div class="swiper-slide">
-                                <img src="./images/slide01.jpg" width="1491" height="1371" alt="改善暗沉 提亮肌膚">
+                                <img src="./images/slide01.webp" width="1491" height="1371" alt="改善暗沉 提亮肌膚"
+                                    loading="lazy" decoding="async">
                             </div>
                             <div class="swiper-slide">
-                                <img src="./images/slide02.jpg" width="1491" height="1371" alt="">
+                                <img src="./images/slide02.webp" width="1491" height="1371" alt=""
+                                    loading="lazy" decoding="async">
                             </div>
                             <div class="swiper-slide">
-                                <img src="./images/slide03.jpg" width="1491" height="1371" alt="">
+                                <img src="./images/slide03.webp" width="1491" height="1371" alt=""
+                                    loading="lazy" decoding="async">
                             </div>
                             <!-- 自由編輯區 E -->
                         </div>
@@ -215,44 +196,45 @@
         </section>
         <section class="bg bg_08">
             <div class="container relative">
-                <img class="lazy" data-src="./images/BG/bg_08.png" width="1000" height="2643">
-                <img class="lazy absolute thing08-1" data-src="images/thing08-1.png" data-aos="fade-left" width="898"
-                    height="717" src="./images/thing08-1.png">
-                <img class="lazy absolute thing08-2" data-src="images/thing08-2.png" data-aos="fade-left"
-                    data-aos-delay="300" width="550" height="129" src="./images/thing08-2.png">
-                <img class="lazy absolute thing08-3" data-src="images/thing08-3.png" data-aos="fade-left"
-                    data-aos-delay="300" width="457" height="129" src="./images/thing08-3.png">
-                <img class="lazy absolute thing08-4" data-src="images/thing08-4.png" data-aos="fade-right"
-                    data-aos-delay="300" width="2039" height="1360" src="./images/thing08-4.png">
-                <img class="lazy absolute thing08-5" data-src="images/thing08-5.png" data-aos="fade-right" width="739"
-                    height="129" src="./images/thing08-5.png">
-                <img class="lazy absolute thing08-6" data-src="images/thing08-6.png" data-aos="fade-left"
-                    data-aos-delay="300" width="221" height="123" src="./images/thing08-6.png">
-                <img class="lazy absolute thing08-7" data-src="images/thing08-7.png" data-aos="fade-left"
-                    data-aos-delay="300" width="508" height="102" src="./images/thing08-7.png">
-                <img class="lazy absolute thing08-8" data-src="images/thing08-8.png" data-aos="fade-left"
-                    data-aos-delay="300" width="305" height="102" src="./images/thing08-8.png">
-                <img class="lazy absolute thing08-9" data-src="images/thing08-9.png" data-aos="fade-up" width="851"
-                    height="352" src="./images/thing08-9.png">
-                <img class="lazy absolute thing08-10" data-src="images/thing08-10.png" data-aos="fade-left" width="1000"
-                    height="552">
+                <img src="./images/BG/bg_08.webp" width="1000" height="2643" loading="lazy" decoding="async" alt="">
+                <img class="absolute thing08-1" src="./images/thing08-1.webp" data-aos="fade-left" width="898"
+                    height="717" loading="lazy" decoding="async" alt="">
+                <img class="absolute thing08-2" src="./images/thing08-2.png" data-aos="fade-left"
+                    data-aos-delay="300" width="550" height="129" loading="lazy" decoding="async" alt="">
+                <img class="absolute thing08-3" src="./images/thing08-3.png" data-aos="fade-left"
+                    data-aos-delay="300" width="457" height="129" loading="lazy" decoding="async" alt="">
+                <img class="absolute thing08-4" src="./images/thing08-4.webp" data-aos="fade-right"
+                    data-aos-delay="300" width="2039" height="1360" loading="lazy" decoding="async" alt="">
+                <img class="absolute thing08-5" src="./images/thing08-5.png" data-aos="fade-right" width="739"
+                    height="129" loading="lazy" decoding="async" alt="">
+                <img class="absolute thing08-6" src="./images/thing08-6.png" data-aos="fade-left"
+                    data-aos-delay="300" width="221" height="123" loading="lazy" decoding="async" alt="">
+                <img class="absolute thing08-7" src="./images/thing08-7.png" data-aos="fade-left"
+                    data-aos-delay="300" width="508" height="102" loading="lazy" decoding="async" alt="">
+                <img class="absolute thing08-8" src="./images/thing08-8.png" data-aos="fade-left"
+                    data-aos-delay="300" width="305" height="102" loading="lazy" decoding="async" alt="">
+                <img class="absolute thing08-9" src="./images/thing08-9.png" data-aos="fade-up" width="851"
+                    height="352" loading="lazy" decoding="async" alt="">
+                <img class="absolute thing08-10" src="./images/thing08-10.webp" data-aos="fade-left" width="1000"
+                    height="552" loading="lazy" decoding="async" alt="">
             </div>
         </section>
         <section class="bg bg_09">
             <div class="container relative">
-                <img class="lazy" data-src="./images/BG/bg_09.png" width="1000" height="1992">
-                <img class="lazy absolute thing09-1" data-src="images/thing09-1.png" width="1001" height="1530"
-                    src="./images/thing09-1.png">
-                <img class="lazy absolute thing09-2" data-src="images/thing09-2.png" data-aos="fade-left" width="322"
-                    height="419" src="./images/thing09-2.png">
-                <img class="lazy absolute thing09-3" data-src="images/thing09-3.png" data-aos="fade-left"
-                    data-aos-delay="300" width="451" height="510" src="./images/thing09-3.png">
-                <img class="lazy absolute thing09-4" data-src="images/thing09-4.png" width="941" height="982">
+                <img src="./images/BG/bg_09.webp" width="1000" height="1992" loading="lazy" decoding="async" alt="">
+                <img class="absolute thing09-1" src="./images/thing09-1.webp" width="1001" height="1530"
+                    loading="lazy" decoding="async" alt="">
+                <img class="absolute thing09-2" src="./images/thing09-2.webp" data-aos="fade-left" width="322"
+                    height="419" loading="lazy" decoding="async" alt="">
+                <img class="absolute thing09-3" src="./images/thing09-3.webp" data-aos="fade-left"
+                    data-aos-delay="300" width="451" height="510" loading="lazy" decoding="async" alt="">
+                <img class="absolute thing09-4" src="./images/thing09-4.png" width="941" height="982"
+                    loading="lazy" decoding="async" alt="">
             </div>
         </section>
         <section class="bg bg_10">
             <div class="container relative">
-                <img class="lazy" data-src="./images/BG/bg_10.png" width="1000" height="2429">
+                <img src="./images/BG/bg_10.webp" width="1000" height="2429" loading="lazy" decoding="async" alt="">
                 <!-- 乳化技術示範影片：自動循環、無控制條、不可操作 -->
                 <video class="lazy absolute thing10-movie" data-src="./images/movie.mp4" autoplay muted loop playsinline
                     webkit-playsinline disablepictureinpicture disableremoteplayback preload="none" tabindex="-1"
@@ -261,49 +243,49 @@
         </section>
         <section class="bg bg_11">
             <div class="container relative">
-                <img class="lazy" data-src="./images/BG/bg_11.png" width="1000" height="1858">
+                <img src="./images/BG/bg_11.webp" width="1000" height="1858" loading="lazy" decoding="async" alt="">
             </div>
         </section>
         <section class="bg bg_12" id="sec_voice">
             <div class="container relative">
-                <img class="lazy" data-src="./images/BG/bg_12.png" width="1000" height="2353">
-                <img class="lazy absolute thing12-1" data-src="images/thing12-1.png" data-aos="fade-left" width="557"
-                    height="505" src="./images/thing12-1.png">
-                <img class="lazy absolute thing12-2" data-src="images/thing12-2.png" data-aos="fade-left" width="886"
-                    height="400" src="./images/thing12-2.png">
-                <img class="lazy absolute thing12-3" data-src="images/thing12-3.png" data-aos="fade-left"
-                    data-aos-delay="150" width="886" height="333" src="./images/thing12-3.png">
+                <img src="./images/BG/bg_12.webp" width="1000" height="2353" loading="lazy" decoding="async" alt="">
+                <img class="absolute thing12-1" src="./images/thing12-1.png" data-aos="fade-left" width="557"
+                    height="505" loading="lazy" decoding="async" alt="">
+                <img class="absolute thing12-2" src="./images/thing12-2.png" data-aos="fade-left" width="886"
+                    height="400" loading="lazy" decoding="async" alt="">
+                <img class="absolute thing12-3" src="./images/thing12-3.png" data-aos="fade-left"
+                    data-aos-delay="150" width="886" height="333" loading="lazy" decoding="async" alt="">
             </div>
         </section>
         <section class="bg bg_13">
             <div class="container relative">
-                <img class="lazy" data-src="./images/BG/bg_13.png" width="1000" height="2096">
+                <img src="./images/BG/bg_13.webp" width="1000" height="2096" loading="lazy" decoding="async" alt="">
             </div>
         </section>
         <section class="bg bg_14_25" id="sec_faq">
             <div class="container relative">
-                <img class="lazy" data-src="./images/BG/bg_14.png" width="1000" height="481">
+                <img src="./images/BG/bg_14.png" width="1000" height="481" loading="lazy" decoding="async" alt="">
                 <div class="faq_q pointer" onclick="scrollShow('.QA1')">
-                    <img class="lazy" data-src="./images/BG/bg_15.png" width="1000" height="163">
+                    <img src="./images/BG/bg_15.png" width="1000" height="163" loading="lazy" decoding="async" alt="">
                 </div>
-                <img class="lazy QA1 close_img" data-src="./images/BG/bg_16.png" width="1000" height="266">
+                <img class="QA1 close_img" src="./images/BG/bg_16.png" width="1000" height="266" alt="">
                 <div class="faq_q pointer" onclick="scrollShow('.QA2')">
-                    <img class="lazy" data-src="./images/BG/bg_17.png" width="1000" height="163">
+                    <img src="./images/BG/bg_17.png" width="1000" height="163" loading="lazy" decoding="async" alt="">
                 </div>
-                <img class="lazy QA2 close_img" data-src="./images/BG/bg_18.png" width="1000" height="266">
+                <img class="QA2 close_img" src="./images/BG/bg_18.png" width="1000" height="266" alt="">
                 <div class="faq_q pointer" onclick="scrollShow('.QA3')">
-                    <img class="lazy" data-src="./images/BG/bg_19.png" width="1000" height="163">
+                    <img src="./images/BG/bg_19.png" width="1000" height="163" loading="lazy" decoding="async" alt="">
                 </div>
-                <img class="lazy  QA3 close_img" data-src="./images/BG/bg_20.png" width="1000" height="196">
+                <img class="QA3 close_img" src="./images/BG/bg_20.png" width="1000" height="196" alt="">
                 <div class="faq_q pointer" onclick="scrollShow('.QA4')">
-                    <img class="lazy" data-src="./images/BG/bg_21.png" width="1000" height="162">
+                    <img src="./images/BG/bg_21.png" width="1000" height="162" loading="lazy" decoding="async" alt="">
                 </div>
-                <img class="lazy QA4 close_img" data-src="./images/BG/bg_22.png" width="1000" height="196">
+                <img class="QA4 close_img" src="./images/BG/bg_22.png" width="1000" height="196" alt="">
                 <div class="faq_q pointer" onclick="scrollShow('.QA5')">
-                    <img class="lazy" data-src="./images/BG/bg_23.png" width="1000" height="163">
+                    <img src="./images/BG/bg_23.png" width="1000" height="163" loading="lazy" decoding="async" alt="">
                 </div>
-                <img class="lazy QA5 close_img" data-src="./images/BG/bg_24.png" width="1000" height="374">
-                <img class="lazy" data-src="./images/BG/bg_25.png" width="1000" height="142">
+                <img class="QA5 close_img" src="./images/BG/bg_24.png" width="1000" height="374" alt="">
+                <img src="./images/BG/bg_25.png" width="1000" height="142" loading="lazy" decoding="async" alt="">
             </div>
         </section>
 
@@ -312,24 +294,25 @@
 
         <section class="bg bg_26" id="final_offer">
             <div class="container relative">
-                <img class="lazy" data-src="./images/BG/bg_26.png" width="1000" height="1822">
+                <img src="./images/BG/bg_26.webp" width="1000" height="1822" loading="lazy" decoding="async" alt="">
                 <a class="offerBtn absolute thing26-1 bounce"
                     href="https://attenir.com.tw/cart/update?updates%5B41569282195519%5D=1&return_to=/cart"
                     id="lnk_nav" pastr="LP名稱 EX:QQ01">
                     <div class="light">
-                        <img src="./images/offerbtn.png" width="673" height="193" alt="立即購買">
+                        <img src="./images/offerbtn.png" width="673" height="193" alt="立即購買" loading="lazy"
+                            decoding="async">
                     </div>
                 </a>
             </div>
         </section>
         <section class="bg bg_27">
             <div class="container relative">
-                <img class="lazy" data-src="./images/BG/bg_27.png" width="1000" height="1454">
+                <img src="./images/BG/bg_27.webp" width="1000" height="1454" loading="lazy" decoding="async" alt="">
             </div>
         </section>
         <section class="bg bg_28">
             <div class="container relative">
-                <img class="lazy" data-src="./images/BG/bg_28.png" width="1000" height="894">
+                <img src="./images/BG/bg_28.webp" width="1000" height="894" loading="lazy" decoding="async" alt="">
             </div>
         </section>
     </main>
@@ -339,9 +322,26 @@
 
 
 
-
-
     <!-- 【外部套件】JS導入 S -->
+    <!-- jquery -->
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <!-- /*畫面跳到指定位置*/ -->
+    <script>
+        $(document).ready(function () {
+            $("a.scrollLink").click(function (event) {
+                event.preventDefault();
+                $("html, body").animate(
+                    {
+                        /* 0 可以替換 $("class名稱(要記得加.)").height() 【header有需要固定在最上方時 使用這個👇】*/
+                        scrollTop: $($(this).attr("href")).offset().top - $("nav").height(),
+                        // 【header不用固定在最上方時 使用這個👇】
+                        // scrollTop: $($(this).attr("href")).offset().top - 0,
+                    },
+                    400
+                );
+            });
+        });
+    </script>
     <!-- AOS -->
     <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
     <script>
@@ -387,7 +387,7 @@
 
     <!-- JS導入 S -->
 
-    <!-- 圖片加載延遲 -->
+    <!-- 影片接近視窗才載入 -->
     <script src="js/lazy.js"></script>
 
     <!-- CTA -->

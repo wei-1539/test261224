@@ -1,34 +1,21 @@
-let lazyMedias = ['img', 'video', 'iframe']
-let observer_lazy = new IntersectionObserver(function(entries, observer_lazy) {
-    /*
-    entries.forEach(entry => {
-    	if (entry.isIntersecting) {
-    		entry.target.src = entry.target.dataset.src;
-    		observer_lazy.unobserve(entry.target);
-    	}
-    });
-    //*/
-    for (var i in entries) {
-        // console.log(entries, i);
-        if (entries[i].isIntersecting) {
-            // console.log(entries[i] + 'index : ' + lazyMedias.indexOf(entries[i].target.tagName.toLowerCase()));
-            if (lazyMedias.indexOf(entries[i].target.tagName.toLowerCase()) == -1) {
-                entries[i].target.style.background = entries[i].target.dataset.src
-                    // console.log(entries[i].target.dataset.src);
-                entries[i].target.style.backgroundSize = 'cover'
-            } else {
-                entries[i].target.src = entries[i].target.dataset.src;
-            }
-            observer_lazy.unobserve(entries[i].target);
-        }
-    }
-}, {
-    rootMargin: "100px"
-});
+// 影片接近視窗才寫入 src，避免 一進頁就抓整支 mp4
+(function () {
+    const medias = document.querySelectorAll("video.lazy[data-src], iframe.lazy[data-src]");
+    if (!medias.length) return;
 
-// document.querySelectorAll('.lazy').forEach(o => { observer_lazy.observe(o) });
+    const observer = new IntersectionObserver(
+        (entries) => {
+            entries.forEach((entry) => {
+                if (!entry.isIntersecting) return;
+                const el = entry.target;
+                if (!el.getAttribute("src") && el.dataset.src) {
+                    el.src = el.dataset.src;
+                }
+                observer.unobserve(el);
+            });
+        },
+        { rootMargin: "200px" }
+    );
 
-let lazys = document.querySelectorAll('.lazy')
-for (var j in lazys) {
-    observer_lazy.observe(lazys.item(j))
-}
+    medias.forEach((el) => observer.observe(el));
+})();
