@@ -1,8 +1,166 @@
-nav{
-    position: sticky;
-    margin: 0 auto;
-    top: 0;
-    /* 依照設計稿 1920 或 1000【兩者擇一】 */
-    /* 不用的請【註解】  即可 */
-    max-width: 1000px;
+/* 整頁背景（電腦版左右兩側可見） */
+body {
+  background: #f9d46a url(../images/BG/pc_nav_bg.jpg) center / cover no-repeat
+    fixed;
+}
+
+/* nav 本身高度為 0，不佔版面；錨點捲動的 offset 也就不會多扣 */
+nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 0;
+  z-index: 1000;
+}
+
+/* ===== 選單內容（共用） ===== */
+.nav_list a {
+  position: relative;
+  display: block;
+  padding: 14px 0 14px 18px;
+  font-family: var(--font-serif);
+  font-size: 18px;
+  font-weight: 500;
+  letter-spacing: 0.15em;
+  color: #4a3a22;
+  border-bottom: 1px solid rgba(139, 105, 40, 0.45);
+  transition: color 0.3s;
+}
+
+/* 左邊小三角 */
+.nav_list a::before {
+  content: "";
+  position: absolute;
+  left: 2px;
+  top: 50%;
+  transform: translateY(-50%);
+  border-style: solid;
+  border-width: 4px 0 4px 6px;
+  border-color: transparent transparent transparent #4a3a22;
+}
+
+.nav_list a:hover {
+  color: #a00a1c;
+}
+
+.nav_list a:hover::before {
+  border-left-color: #a00a1c;
+}
+
+.nav_cta {
+  display: block;
+  margin-top: 36px;
+}
+
+/* ===== 手機 / 平板：漢堡 + 下拉 ===== */
+.nav_toggle {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(130, 8, 24, 0.92);
+  cursor: pointer;
+  z-index: 2;
+}
+
+.nav_toggle span {
+  position: absolute;
+  left: 12px;
+  width: 20px;
+  height: 2px;
+  background: #fff;
+  transition:
+    transform 0.3s,
+    opacity 0.3s;
+}
+
+.nav_toggle span:nth-child(1) {
+  top: 14px;
+}
+.nav_toggle span:nth-child(2) {
+  top: 21px;
+}
+.nav_toggle span:nth-child(3) {
+  top: 28px;
+}
+
+/* 開啟時變成 X */
+.nav_toggle.open span:nth-child(1) {
+  transform: translateY(7px) rotate(45deg);
+}
+.nav_toggle.open span:nth-child(2) {
+  opacity: 0;
+}
+.nav_toggle.open span:nth-child(3) {
+  transform: translateY(-7px) rotate(-45deg);
+}
+
+.nav_menu {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  padding: 70px 8% 30px;
+  background: rgba(255, 240, 190, 0.97);
+  transform: translateY(-100%);
+  visibility: hidden;
+  transition:
+    transform 0.4s cubic-bezier(0.4, 0, 0.2, 1),
+    visibility 0.4s;
+  z-index: 1;
+}
+
+.nav_menu.open {
+  transform: translateY(0);
+  visibility: visible;
+}
+
+.nav_cta img {
+  max-width: 300px;
+  margin: 0 auto;
+}
+
+/* ===== 電腦版：固定在內容左側空白處 ===== */
+@media (min-width: 1200px) {
+  .nav_toggle {
+    display: none;
+  }
+
+  .nav_menu {
+    /* 左側空白寬度 = (視窗 - 內容寬 --w) / 2 */
+    position: fixed;
+    top: 50%;
+    left: 0;
+    width: calc((100vw - var(--w)) / 2);
+    max-width: none;
+    padding: 0 calc((100vw - var(--w)) / 2 * 0.18);
+    background: none;
+    transform: translateY(-50%);
+    visibility: visible;
+  }
+
+  .nav_menu.open {
+    transform: translateY(-50%);
+  }
+
+  .nav_list a {
+    /* 字級跟著左側空白寬度走，空白窄時字自動變小 */
+    font-size: clamp(12px, calc((100vw - var(--w)) / 2 * 0.04), 16px);
+    padding-top: 12px;
+    padding-bottom: 12px;
+  }
+
+  .nav_cta {
+    margin-top: 28px;
+  }
+
+  .nav_cta img {
+    width: 100%;
+    max-width: none;
+  }
 }

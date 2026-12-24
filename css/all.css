@@ -41,15 +41,32 @@ a {
 
 /* 【以上內容勿動!!!  有關基本樣式設定】 */
 /* 開版設定 */
+/* --w = 內容區實際寬度，nav.css 也會用到 */
+:root {
+  --w: 1000px;
+  /* 通用明體，要用的地方寫 font-family: var(--font-serif) */
+  --font-serif:
+    "Noto Serif TC", "Songti TC", "PMingLiU", "Hiragino Mincho ProN", serif;
+}
+
+/* 視窗 1200 ~ 1440：內容區隨視窗等比縮小（1440 約 576px）
+   大於 1440：維持 1000px
+   要更小就調小 40vw，要更大就調大 */
+@media (min-width: 1200px) and (max-width: 1440px) {
+  :root {
+    --w: 35vw;
+  }
+}
+
 .wrap {
-  max-width: 1000px;
+  max-width: var(--w);
   margin: 0 auto;
   /* 【超過】 開版範圍 就不呈現 */
   overflow: hidden;
 }
 
 .container {
-  max-width: 1000px;
+  max-width: var(--w);
   margin: 0 auto;
 }
 .bg_14_25 {

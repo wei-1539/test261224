@@ -68,7 +68,26 @@
 
     <nav>
         <!-- 導覽列S -->
-        <!-- 請看導覽列模板 -->
+        <!-- 手機版：漢堡按鈕 -->
+        <button class="nav_toggle" type="button" aria-label="開啟選單" aria-expanded="false">
+            <span></span><span></span><span></span>
+        </button>
+
+        <!-- 選單本體：電腦版固定在左側 / 手機版展開成下拉 -->
+        <div class="nav_menu" id="navMenu">
+            <ul class="nav_list">
+                <!-- href 對應下方 section 的 id，文字自行替換 -->
+                <li><a class="scrollLink" href="#sec_approach">日本人氣卸妝油</a></li>
+                <li><a class="scrollLink" href="#sec_feel">洗後水潤的秘密</a></li>
+                <li><a class="scrollLink" href="#sec_about">珍稀成分與獨家技術</a></li>
+                <li><a class="scrollLink" href="#sec_voice">愛用好評心聲</a></li>
+                <li><a class="scrollLink" href="#sec_faq">常見問題 FAQ</a></li>
+            </ul>
+            <!-- 購買按鈕：href 換成購買連結 -->
+            <a class="nav_cta offerBtn" href="可以輸入網址" id="lnk_nav" pastr="LP名稱 EX:QQ01">
+                <img src="./images/offerbtn.png" width="673" height="193" alt="立即購買">
+            </a>
+        </div>
         <!-- 導覽列E -->
     </nav>
 
@@ -95,7 +114,7 @@
                     src="./images/thing01-6.png">
             </div>
         </section>
-        <section class="bg bg_02">
+        <section class="bg bg_02" id="sec_approach">
             <div class="container relative">
                 <img class="lazy" data-src="./images/BG/bg_02.png" width="1000" height="2279">
                 <img class="lazy absolute thing02-1" data-src="images/thing02-1.png" width="228" height="373"
@@ -119,7 +138,7 @@
                 <img class="lazy" data-src="./images/BG/bg_03.png" width="1000" height="1771">
             </div>
         </section>
-        <section class="bg bg_04">
+        <section class="bg bg_04" id="sec_feel">
             <div class="container relative">
                 <img class="lazy" data-src="./images/BG/bg_04.png" width="1000" height="2067">
                 <img class="lazy absolute thing04-1" data-src="images/thing04-1.png" width="479" height="260"
@@ -159,7 +178,7 @@
                 <img class="lazy" data-src="./images/BG/bg_07.png" width="1000" height="1509">
             </div>
         </section>
-        <section class="bg bg_08">
+        <section class="bg bg_08" id="sec_voice">
             <div class="container relative">
                 <img class="lazy" data-src="./images/BG/bg_08.png" width="1000" height="2643">
                 <img class="lazy absolute thing08-1" data-src="images/thing08-1.png" width="898" height="717"
@@ -193,7 +212,7 @@
                     src="./images/thing09-3.png">
             </div>
         </section>
-        <section class="bg bg_10">
+        <section class="bg bg_10" id="sec_about">
             <div class="container relative">
                 <img class="lazy" data-src="./images/BG/bg_10.png" width="1000" height="2429">
             </div>
@@ -219,7 +238,7 @@
                 <img class="lazy" data-src="./images/BG/bg_13.png" width="1000" height="2096">
             </div>
         </section>
-        <section class="bg bg_14_25">
+        <section class="bg bg_14_25" id="sec_faq">
             <div class="container relative">
                 <img class="lazy" data-src="./images/BG/bg_14.png" width="1000" height="481">
                 <img class="lazy" data-src="./images/BG/bg_15.png" width="1000" height="163"
