@@ -1,7 +1,7 @@
 
 // 建立CTA結構 S
 const div = document.createElement("div");
-div.setAttribute("id", "cta");
+div.setAttribute("id", "activity_cta");
 
 div.innerHTML = `
 <a  href="${CTAdata.href}"id="${CTAdata.lnkID}" pastr="${CTAdata.pastr}">
@@ -21,7 +21,7 @@ function resize() {
     // 哪種樣式
     let show = CTAdata.variation;
     console.log(show);
-    const cta = document.querySelector("#cta");
+    const cta = document.querySelector("#activity_cta");
     if (show == 1) {
         console.log("hello1");
         const width = window.innerWidth;
@@ -49,7 +49,7 @@ function resize() {
         transform: translate(50%, 0%);
         bottom: 0%;
         width: 100%;
-        max-width: 700px;
+        max-width: var(--w);
         display: none;
         z-index: 999;`;
     } else if (show == 3) {
@@ -65,7 +65,8 @@ function resize() {
 }
 window.onresize = resize;
 
-const Link = document.querySelector("#cta a");
+const Link = document.querySelector("#activity_cta a");
+const cta = document.querySelector("#activity_cta");
 if (CTAdata.href.charAt(0) == "#") {
     Link.setAttribute("class", "scrollLink");
 }

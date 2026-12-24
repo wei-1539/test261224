@@ -114,6 +114,8 @@
                     src="./images/thing01-6.png">
             </div>
         </section>
+        <!-- cta開始  -->
+        <div id="ctaStart"></div>
         <section class="bg bg_02" id="sec_approach">
             <div class="container relative">
                 <img class="lazy" data-src="./images/BG/bg_02.png" width="1000" height="2279">
@@ -282,7 +284,11 @@
                 <img class="lazy" data-src="./images/BG/bg_25.png" width="1000" height="142">
             </div>
         </section>
-        <section class="bg bg_26">
+
+        <!-- cta結束 -->
+        <div id="ctaEnd"></div>
+
+        <section class="bg bg_26" id="final_offer">
             <div class="container relative">
                 <img class="lazy" data-src="./images/BG/bg_26.png" width="1000" height="1822">
             </div>
@@ -297,62 +303,6 @@
                 <img class="lazy" data-src="./images/BG/bg_28.png" width="1000" height="894">
             </div>
         </section>
-
-        <!-- cta開始  -->
-        <div id="ctaStart"></div>
-
-
-        <!-- cta結束 -->
-        <div id="ctaEnd"></div>
-
-
-
-        <!-- 以此類推 -->
-
-
-
-        <section class="bg4">
-            <div class="container relative">
-                <!-- img 放入 底圖 -->
-                <img class="lazy" data-src="https://fakeimg.pl/1000x1000/" alt="" width="1000" height="">
-
-                <!-- 輪播圖 S -->
-                <div class="absolute thing01" style="width: 50%;bottom: 15%; left: 25%;">
-                    <!-- Swiper -->
-                    <div class="swiper mySwiper">
-                        <div class="swiper-wrapper">
-                            <!-- 自由編輯區 S -->
-                            <div class="swiper-slide">
-                                <img src="https://images.unsplash.com/photo-1717155736971-b53c6dfd940f?q=80&w=2070&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"
-                                    alt="">
-                            </div>
-                            <div class="swiper-slide">
-                                <img src="https://images.unsplash.com/photo-1681520350108-b45c94c121a7?q=80&w=2070&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"
-                                    alt="">
-                            </div>
-                            <div class="swiper-slide">
-                                <img src="https://images.unsplash.com/photo-1717330550645-a063242fb536?q=80&w=1932&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"
-                                    alt="">
-                            </div>
-                            <div class="swiper-slide">
-                                <img src="https://images.unsplash.com/photo-1714858283708-7b9d5b646b42?q=80&w=1974&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"
-                                    alt="">
-                            </div>
-
-                            <!-- 自由編輯區 E -->
-                        </div>
-                    </div>
-                    <div class="swiper-button-next "></div>
-                    <div class="swiper-button-prev "></div>
-                    <div class="swiper-pagination"></div>
-                </div>
-                <!-- 輪播圖 E -->
-            </div>
-        </section>
-
-
-
-
     </main>
 
 
@@ -440,14 +390,14 @@
     <!-- CTA -->
     <script>
         let CTAdata = {
-            variation: 1,//有3種模式請看Notion
-            href: "可以輸入網址 或 #ID",
+            variation: 2,//有3種模式請看Notion
+            href: "#final_offer",
             lnkID: "lnk_99",
-            pastr: "LP名稱 EX:QQ01",
+            pastr: "final_offer",
             // spImg: "手機顯示圖片",
-            spImg: "https://fakeimg.pl/1000x250/",
+            spImg: "./images/CTA.png",
             // pcImg: "電腦顯示圖片",
-            pcImg: "https://fakeimg.pl/250x250/",
+            pcImg: "./images/CTA.png",
         }
     </script>
     <!-- 不使用時就註解【下方】即可 -->
