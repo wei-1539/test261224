@@ -1,18 +1,62 @@
 /* 收合按鈕 S */
-/* clip-path 收合：圖片不變形
-   --ratio = 圖高 / 圖寬 (百分比)，margin 的 % 是參照容器寬度，剛好等於圖片高度 */
+/* height: 0 → auto 收合：圖片高度自己算，不用逐張設定比例
+   interpolate-size 讓瀏覽器能對 auto 做動畫，高度與時間完全吻合
+   object-fit: cover + top：收合過程只是被裁切，圖片不會被壓扁 */
 .close_img {
-    --ratio: 26.6%;
+    --ease: cubic-bezier(.65, 0, .35, 1);
+    interpolate-size: allow-keywords;
     width: 100%;
-    clip-path: inset(0 0 100% 0);
-    margin-bottom: calc(var(--ratio) * -1);
-    transition: clip-path .5s cubic-bezier(.4, 0, .2, 1), margin-bottom .5s cubic-bezier(.4, 0, .2, 1);
-    will-change: clip-path, margin-bottom;
+    height: 0;
+    opacity: 0;
+    object-fit: cover;
+    object-position: top;
+    transition: height .6s var(--ease), opacity .45s ease;
 }
 
 .close_img.show {
-    clip-path: inset(0 0 0 0);
-    margin-bottom: 0;
+    height: auto;
+    opacity: 1;
+}
+
+/* 問題列右側的 + / − 圖示
+   用兩條線組成：收合時一橫一直 = +，展開時兩條都轉到橫的重疊 = −
+   位置、大小都用 % ，跟著圖片等比縮放 */
+.faq_q {
+    --ease: cubic-bezier(.65, 0, .35, 1);
+    --icon-color: #543704;
+    position: relative;
+}
+
+.faq_q::before,
+.faq_q::after {
+    content: "";
+    position: absolute;
+    left: 89.6%;
+    top: 50%;
+    width: 3.4%;
+    height: max(2px, 1.5%);
+    border-radius: 2px;
+    background: var(--icon-color);
+    pointer-events: none;
+    transition: transform .6s var(--ease);
+}
+
+/* 收合：＋ */
+.faq_q::before {
+    transform: translate(-50%, -50%) rotate(0deg);
+}
+
+.faq_q::after {
+    transform: translate(-50%, -50%) rotate(90deg);
+}
+
+/* 展開：− （下一張答案圖有 .show 時） */
+.faq_q:has(+ .close_img.show)::before {
+    transform: translate(-50%, -50%) rotate(180deg);
+}
+
+.faq_q:has(+ .close_img.show)::after {
+    transform: translate(-50%, -50%) rotate(180deg);
 }
 /* 收合按鈕 E */
 

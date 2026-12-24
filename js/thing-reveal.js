@@ -81,3 +81,20 @@ gsap.to(
         },
     }
 );
+
+// 4. bg_09 thing09-1：從模糊到清楚
+gsap.fromTo(
+    ".bg_09 .thing09-1",
+    { filter: "blur(15px)" },
+    {
+        filter: "blur(0px)",
+        duration: 1.4,
+        ease: "power2.out",
+        scrollTrigger: {
+            trigger: ".bg_09 .thing09-1",
+            start: "top 60%",
+            // 順序：往下進入 / 往下離開 / 往上回進入 / 往上離開
+            toggleActions: "play none none reverse", // 往上滑回 start 之前就倒著播（回撥），再往下滑會重播
+        },
+    }
+);

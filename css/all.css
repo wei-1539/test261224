@@ -39,6 +39,10 @@ a {
   position: absolute;
 }
 
+.pointer {
+  cursor: pointer;
+}
+
 /* 【以上內容勿動!!!  有關基本樣式設定】 */
 /* 開版設定 */
 /* --w = 內容區實際寬度，nav.css 也會用到 */
@@ -322,12 +326,20 @@ a {
   width: 32.2%;
   top: 74.7%;
   left: 9.9%;
+  z-index: 1;
 }
 
 .thing09-3 {
   width: 45.1%;
   top: 70.15%;
   left: 44.5%;
+  z-index: 1;
+}
+
+.thing09-4 {
+  width: 94.1%;
+  top: 52.6%;
+  left: 4%;
 }
 
 .thing12-1 {
@@ -346,4 +358,24 @@ a {
   width: 88.6%;
   top: 78.8%;
   left: 5.2%;
+}
+
+/* bg_10 乳化示範影片：蓋住背景靜圖，禁止操作 */
+.thing10-movie {
+  width: 88.5%;
+  aspect-ratio: 885 / 885;
+  height: auto;
+  top: 17.17%;
+  left: 5.7%;
+  object-fit: cover;
+  object-position: center;
+  display: block;
+  pointer-events: none;
+  background: transparent;
+}
+
+.thing10-movie::-webkit-media-controls,
+.thing10-movie::-webkit-media-controls-enclosure,
+.thing10-movie::-webkit-media-controls-panel {
+  display: none !important;
 }
