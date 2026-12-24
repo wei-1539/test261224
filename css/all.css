@@ -1,61 +1,293 @@
 body {
-    padding: 0;
-    margin: 0;
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Microsoft JhengHei", Roboto, "Helvetica Neue", Arial, sans-serif;
+  padding: 0;
+  margin: 0;
+  font-family:
+    -apple-system, BlinkMacSystemFont, "Segoe UI", "Microsoft JhengHei", Roboto,
+    "Helvetica Neue", Arial, sans-serif;
 }
 
 img {
-    max-width: 100%;
-    height: auto;
-    /* vertical-align: middle; */
-    display: block;
+  max-width: 100%;
+  height: auto;
+  /* vertical-align: middle; */
+  display: block;
 }
 
 ul,
 li {
-    margin: 0;
-    padding: 0;
-    list-style: none;
+  margin: 0;
+  padding: 0;
+  list-style: none;
 }
 
 a {
-    text-decoration: none;
+  text-decoration: none;
 }
 
 *,
 *::after,
 *::before {
-    box-sizing: border-box;
-    scroll-behavior: smooth;
+  box-sizing: border-box;
+  scroll-behavior: smooth;
 }
 
 .relative {
-    position: relative;
+  position: relative;
 }
 
 .absolute {
-    position: absolute;
+  position: absolute;
 }
 
 /* 【以上內容勿動!!!  有關基本樣式設定】 */
 /* 開版設定 */
 .wrap {
-    max-width: 1000px;
-    margin: 0 auto;
-    /* 【超過】 開版範圍 就不呈現 */
-    overflow: hidden;
+  max-width: 1000px;
+  margin: 0 auto;
+  /* 【超過】 開版範圍 就不呈現 */
+  overflow: hidden;
 }
 
 .container {
-    max-width: 1000px;
-    margin: 0 auto;
-    
+  max-width: 1000px;
+  margin: 0 auto;
 }
-.bg_14_25{
-    background-image: url(../images/BG/question_bg.png);
-    background-size: cover;
-    background-position: top center;
-    background-repeat: no-repeat;
+.bg_14_25 {
+  background-image: url(../images/BG/question_bg.png);
+  background-size: cover;
+  background-position: top center;
+  background-repeat: no-repeat;
 }
 
 /* 定位 */
+
+.thing01-1 {
+  width: 47.1%;
+  top: 6.9%;
+  left: 25.5%;
+}
+
+.thing01-2 {
+  width: 87.3%;
+  top: 12.6%;
+  left: 5.5%;
+}
+
+.thing01-3 {
+  width: 19.2%;
+  top: 80.8%;
+  left: 7%;
+}
+
+.thing01-4 {
+  width: 19.2%;
+  top: 80.8%;
+  left: 28.8%;
+}
+
+.thing01-5 {
+  width: 19.2%;
+  top: 80.8%;
+  left: 50.5%;
+}
+
+.thing01-6 {
+  width: 19.2%;
+  top: 80.8%;
+  left: 72.5%;
+}
+
+.thing02-1 {
+  width: 22.8%;
+  top: 12.9%;
+  left: 17.8%;
+}
+
+.thing02-2 {
+  width: 32.7%;
+  top: 14.4%;
+  left: 50.5%;
+}
+
+.thing02-3 {
+  width: 79.7%;
+  top: 40.35%;
+  left: 8.9%;
+}
+
+.thing02-4 {
+  width: 23.4%;
+  top: 66.5%;
+  left: 3.9%;
+}
+
+.thing02-5 {
+  width: 23.4%;
+  top: 66.5%;
+  left: 26.8%;
+}
+
+.thing02-6 {
+  width: 23.5%;
+  top: 66.5%;
+  left: 49.8%;
+}
+
+.thing02-7 {
+  width: 23.4%;
+  top: 66.5%;
+  left: 72.7%;
+}
+
+.thing04-1 {
+  width: 47.9%;
+  top: 23%;
+  left: 47%;
+}
+
+.thing04-2 {
+  width: 43.7%;
+  top: 38.2%;
+  left: 6.5%;
+}
+
+.thing04-3 {
+  width: 53.1%;
+  top: 52.1%;
+  left: 41%;
+}
+
+.thing05-1 {
+  width: 23.1%;
+  top: 26.8%;
+  left: 44.7%;
+}
+
+.thing05-2 {
+  width: 23.1%;
+  top: 42.95%;
+  left: 63.8%;
+}
+
+.thing05-3 {
+  width: 23%;
+  top: 62.35%;
+  left: 69.6%;
+}
+
+.thing05-4 {
+  width: 23.1%;
+  top: 79.6%;
+  left: 52.3%;
+}
+
+.thing06-1 {
+  width: 76.8%;
+  top: 34%;
+  left: 11.6%;
+  z-index: 1;
+}
+
+.thing06-left {
+  width: 35.8%;
+  top: 31.6%;
+  left: 9%;
+}
+
+.thing06-right {
+  width: 34.8%;
+  top: 31.6%;
+  left: 56%;
+}
+
+.thing08-1 {
+  width: 89.8%;
+  top: 9.4%;
+  left: 15%;
+}
+
+.thing08-2 {
+  width: 55%;
+  top: 4.5%;
+  left: 15%;
+}
+
+.thing08-3 {
+  width: 45.7%;
+  top: 10%;
+  left: 15%;
+}
+
+.thing08-4 {
+  width: 100%;
+  top: 30.4%;
+  left: 44.9%;
+  scale: 2.039;
+}
+
+.thing08-5 {
+  width: 73.9%;
+  top: 50.8%;
+  left: 17%;
+}
+
+.thing08-6 {
+  width: 22.1%;
+  top: 63%;
+  left: 11.25%;
+}
+
+.thing08-7 {
+  width: 50.8%;
+  top: 68.75%;
+  left: 11%;
+}
+
+.thing08-8 {
+  width: 30.5%;
+  top: 73.3%;
+  left: 11%;
+}
+
+.thing08-9 {
+  width: 85.1%;
+  top: 81.5%;
+  left: 7.5%;
+}
+
+.thing09-1 {
+  width: 100%;
+  top: 0%;
+  left: 0%;
+  scale: 1.001;
+}
+
+.thing09-2 {
+  width: 32.2%;
+  top: 74.7%;
+  left: 9.9%;
+}
+
+.thing09-3 {
+  width: 45.1%;
+  top: 70.15%;
+  left: 44.5%;
+}
+
+.thing12-1 {
+    width: 55.7%;
+    top: 20%;
+    left: 43.1%;
+}
+
+.thing12-2 {
+    width: 88.6%;
+    top: 60.7%;
+    left: 5%;
+}
+
+.thing12-3 {
+    width: 88.6%;
+    top: 78.8%;
+    left: 5.2%;
+}
