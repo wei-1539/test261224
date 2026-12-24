@@ -77,11 +77,16 @@
     right: 0.5%;
 }
 
-/* 平板（內容區 1000px） */
+/* 讓 .thing07 成為 container，底下的箭頭、圓點可用 cqw（= .thing07 寬度的 1%）縮放 */
+.thing07 {
+    container-type: inline-size;
+}
+
+/* 平板以上：箭頭大小跟輪播寬度等比（寬 715px 時 = 48px） */
 @media (min-width: 768px) {
     .thing07 .swiper-button-prev,
     .thing07 .swiper-button-next {
-        --swiper-navigation-size: 48px;
+        --swiper-navigation-size: clamp(20px, 6.7cqw, 48px);
     }
 
     .thing07 .swiper-button-prev {
@@ -93,13 +98,8 @@
     }
 }
 
-/* 1200~1440：內容區縮成 35vw，箭頭跟著縮 */
+/* 1200~1440：內容區縮成 35vw，箭頭位置微調（大小已由 cqw 自動縮放） */
 @media (min-width: 1200px) and (max-width: 1440px) {
-    .thing07 .swiper-button-prev,
-    .thing07 .swiper-button-next {
-        --swiper-navigation-size: 28px;
-    }
-
     .thing07 .swiper-button-prev {
         left: 1%;
     }
@@ -128,13 +128,13 @@
     background: #fff;
 }
 
-/* 電腦版：圓點放大 */
+/* 電腦版：圓點放大，且跟輪播寬度等比（寬 715px 時 = 16px），最小 8px */
 @media (min-width: 1200px) {
     .thing07 .swiper-pagination-bullet {
-        width: 16px;
-        height: 16px;
-        border-width: 2px;
-        margin: 0 8px !important;
+        width: clamp(8px, 2.2cqw, 16px);
+        height: clamp(8px, 2.2cqw, 16px);
+        border-width: clamp(1px, 0.28cqw, 2px);
+        margin: 0 clamp(4px, 1.1cqw, 8px) !important;
     }
 }
 /* bg_07 輪播 E */

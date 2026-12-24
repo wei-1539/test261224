@@ -142,6 +142,8 @@ nav {
     background: none;
     transform: translateY(-50%);
     visibility: visible;
+    /* 基準字級 = 左側空白寬度 × 4%；底下全部用 em，整塊 nav 等比縮放 */
+    font-size: calc((100vw - var(--w)) / 2 * 0.04);
   }
 
   .nav_menu.open {
@@ -149,14 +151,17 @@ nav {
   }
 
   .nav_list a {
-    /* 字級跟著左側空白寬度走，空白窄時字自動變小 */
-    font-size: clamp(12px, calc((100vw - var(--w)) / 2 * 0.04), 16px);
-    padding-top: 12px;
-    padding-bottom: 12px;
+    font-size: 1em;
+    padding: 0.75em 0 0.75em 1.1em;
+  }
+
+  .nav_list a::before {
+    left: 0.12em;
+    border-width: 0.25em 0 0.25em 0.38em;
   }
 
   .nav_cta {
-    margin-top: 28px;
+    margin-top: 1.75em;
   }
 
   .nav_cta img {

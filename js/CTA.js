@@ -47,9 +47,9 @@ function resize() {
         position: fixed;
         right: 50%;
         transform: translate(50%, 0%);
-        bottom: 0%;
-        width: 100%;
-        max-width: var(--w);
+        bottom: 8px;
+        width: 80%;
+        max-width: calc(var(--w) * 0.8);
         display: none;
         z-index: 999;`;
     } else if (show == 3) {
