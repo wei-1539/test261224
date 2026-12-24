@@ -87,10 +87,10 @@
 /* 電腦版：圓點放大 */
 @media (min-width: 1200px) {
     .thing07 .swiper-pagination-bullet {
-        width: 22px;
-        height: 22px;
+        width: 16px;
+        height: 16px;
         border-width: 2px;
-        margin: 0 8px;
+        margin: 0 8px !important;
     }
 }
 /* bg_07 輪播 E */
