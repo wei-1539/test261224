@@ -158,10 +158,10 @@
                 <img class="lazy" data-src="./images/BG/bg_06.png" width="1000" height="595">
                 <img class="lazy absolute thing06-1" data-src="images/thing06-1.png" width="768" height="93"
                     src="./images/thing06-1.png">
-                <img class="lazy absolute thing06-left" data-src="images/thing06-left.png" width="358" height="125"
-                    src="./images/thing06-left.png">
-                <img class="lazy absolute thing06-right" data-src="images/thing06-right.png" width="348" height="125"
-                    src="./images/thing06-right.png">
+                <img class="lazy absolute thing06-left" data-clip="left" data-src="images/thing06-left.png"
+                    width="358" height="125" src="./images/thing06-left.png">
+                <img class="lazy absolute thing06-right" data-clip="left" data-clip-delay="0.3"
+                    data-src="images/thing06-right.png" width="348" height="125" src="./images/thing06-right.png">
             </div>
         </section>
         <section class="bg bg_07">
@@ -366,6 +366,10 @@
         });
     </script>
 
+    <!-- GSAP + ScrollTrigger -->
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+
     <!-- Swiper JS -->
     <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
 
@@ -419,6 +423,9 @@
     </script>
     <!-- 不使用時就註解【下方】即可 -->
     <script src="js/CTA.js"></script>
+
+    <!-- clip-path 刷出效果 -->
+    <script src="js/clip-reveal.js"></script>
 
     <!-- 其他設定 -->
     <script src="js/all.js"></script>
