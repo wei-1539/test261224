@@ -52,6 +52,12 @@ a {
 /* 視窗 1200 ~ 1440：內容區隨視窗等比縮小（1440 約 576px）
    大於 1440：維持 1000px
    要更小就調小 40vw，要更大就調大 */
+@media (min-width: 1441px) and (max-width: 1680px) {
+  :root {
+    --w: 40vw;
+  }
+}
+
 @media (min-width: 1200px) and (max-width: 1440px) {
   :root {
     --w: 35vw;
@@ -69,9 +75,11 @@ a {
   max-width: var(--w);
   margin: 0 auto;
 }
+
 #activity_cta img {
   margin: 0 auto;
 }
+
 .bg_14_25 {
   background-image: url(../images/BG/question_bg.png);
   background-size: cover;
@@ -115,6 +123,18 @@ a {
   width: 19.2%;
   top: 80.8%;
   left: 72.5%;
+}
+
+.thing01-7 {
+  width: 16.3%;
+  top: 31.5%;
+  left: 20.5%;
+}
+
+.thing01-8 {
+  width: 17.5%;
+  top: 42.8%;
+  left: 9.8%;
 }
 
 .thing02-1 {
@@ -262,24 +282,33 @@ a {
   width: 22.1%;
   top: 63%;
   left: 11.25%;
+  z-index: 1;
 }
 
 .thing08-7 {
   width: 50.8%;
   top: 68.75%;
   left: 11%;
+  z-index: 1;
 }
 
 .thing08-8 {
   width: 30.5%;
   top: 73.3%;
   left: 11%;
+  z-index: 1;
 }
 
 .thing08-9 {
   width: 85.1%;
   top: 81.5%;
   left: 7.5%;
+}
+
+.thing08-10 {
+  width: 94%;
+  top: 59.3%;
+  right: 0%;
 }
 
 .thing09-1 {
