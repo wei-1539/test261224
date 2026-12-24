@@ -15,3 +15,82 @@
     margin-bottom: 0;
 }
 /* 收合按鈕 E */
+
+/* bg_07 輪播 S */
+.thing07 .swiper-button-prev,
+.thing07 .swiper-button-next {
+    /* 手機版：小一點、貼邊，避免蓋到成分圖 */
+    --swiper-navigation-size: 20px;
+    --swiper-theme-color: #2a2a2a;
+    top: 50%;
+}
+
+.thing07 .swiper-button-prev {
+    left: 0.5%;
+}
+
+.thing07 .swiper-button-next {
+    right: 0.5%;
+}
+
+/* 平板（內容區 1000px） */
+@media (min-width: 768px) {
+    .thing07 .swiper-button-prev,
+    .thing07 .swiper-button-next {
+        --swiper-navigation-size: 48px;
+    }
+
+    .thing07 .swiper-button-prev {
+        left: 3%;
+    }
+
+    .thing07 .swiper-button-next {
+        right: 3%;
+    }
+}
+
+/* 1200~1440：內容區縮成 35vw，箭頭跟著縮 */
+@media (min-width: 1200px) and (max-width: 1440px) {
+    .thing07 .swiper-button-prev,
+    .thing07 .swiper-button-next {
+        --swiper-navigation-size: 28px;
+    }
+
+    .thing07 .swiper-button-prev {
+        left: 1%;
+    }
+
+    .thing07 .swiper-button-next {
+        right: 1%;
+    }
+}
+
+/* 頁籤放到白色卡片下方 */
+.thing07 .swiper-pagination {
+    top: 100%;
+    bottom: auto;
+    margin-top: 3%;
+}
+
+.thing07 .swiper-pagination-bullet {
+    width: 12px;
+    height: 12px;
+    background: transparent;
+    border: 1px solid #fff;
+    opacity: 1;
+}
+
+.thing07 .swiper-pagination-bullet-active {
+    background: #fff;
+}
+
+/* 電腦版：圓點放大 */
+@media (min-width: 1200px) {
+    .thing07 .swiper-pagination-bullet {
+        width: 22px;
+        height: 22px;
+        border-width: 2px;
+        margin: 0 8px;
+    }
+}
+/* bg_07 輪播 E */

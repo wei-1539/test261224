@@ -176,6 +176,29 @@
         <section class="bg bg_07">
             <div class="container relative">
                 <img class="lazy" data-src="./images/BG/bg_07.png" width="1000" height="1509">
+
+                <!-- 輪播圖 S -->
+                <div class="absolute thing07">
+                    <div class="swiper swiper07">
+                        <div class="swiper-wrapper">
+                            <!-- 自由編輯區 S：每張 slide 放一張完整卡片圖（1491x1371） -->
+                            <div class="swiper-slide">
+                                <img src="./images/slide01.jpg" width="1491" height="1371" alt="改善暗沉 提亮肌膚">
+                            </div>
+                            <div class="swiper-slide">
+                                <img src="./images/slide02.jpg" width="1491" height="1371" alt="">
+                            </div>
+                            <div class="swiper-slide">
+                                <img src="./images/slide03.jpg" width="1491" height="1371" alt="">
+                            </div>
+                            <!-- 自由編輯區 E -->
+                        </div>
+                    </div>
+                    <div class="swiper-button-prev"></div>
+                    <div class="swiper-button-next"></div>
+                    <div class="swiper-pagination"></div>
+                </div>
+                <!-- 輪播圖 E -->
             </div>
         </section>
         <section class="bg bg_08" id="sec_voice">
@@ -384,6 +407,26 @@
             navigation: {
                 nextEl: ".thing01 .swiper-button-next",
                 prevEl: ".thing01 .swiper-button-prev",
+            },
+        });
+    </script>
+
+    <!-- bg_07 輪播 -->
+    <script>
+        new Swiper(".swiper07", {
+            speed: 600,
+            loop: true,
+            autoplay: {
+                delay: 3000,
+                disableOnInteraction: false,
+            },
+            pagination: {
+                el: ".thing07 .swiper-pagination",
+                clickable: true,
+            },
+            navigation: {
+                nextEl: ".thing07 .swiper-button-next",
+                prevEl: ".thing07 .swiper-button-prev",
             },
         });
     </script>
