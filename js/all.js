@@ -68,11 +68,35 @@ function scrollShow(scrollID) {
     const menu = document.getElementById("navMenu");
     if (!btn || !menu) return;
 
+    // 載入完成、版面穩定後才啟用 transition，避免初始載入閃爍
+    window.addEventListener("load", () => {
+        requestAnimationFrame(() =>
+            requestAnimationFrame(() => document.documentElement.classList.add("nav_ready"))
+        );
+    });
+
     function setOpen(open) {
         btn.classList.toggle("open", open);
         menu.classList.toggle("open", open);
         btn.setAttribute("aria-expanded", open);
     }
+
+    // 跨過 1200px 斷點時，選單會從電腦版狀態「動畫」到手機版狀態而閃一下
+    // → 調整視窗期間先關掉 transition，停止 200ms 後再開回來
+    // iOS 捲動時網址列收合也會觸發 resize（只有高度變），所以只看寬度
+    let resizeTimer;
+    let lastWidth = window.innerWidth;
+    window.addEventListener("resize", () => {
+        if (window.innerWidth === lastWidth) return;
+        lastWidth = window.innerWidth;
+        document.documentElement.classList.remove("nav_ready");
+        clearTimeout(resizeTimer);
+        resizeTimer = setTimeout(() => document.documentElement.classList.add("nav_ready"), 200);
+    });
+
+    // 進頁一律關閉（含 iOS 上一頁 / bfcache 還原回來的情況）
+    setOpen(false);
+    window.addEventListener("pageshow", () => setOpen(false));
 
     btn.addEventListener("click", () => setOpen(!menu.classList.contains("open")));
     // 點選單連結後自動收起

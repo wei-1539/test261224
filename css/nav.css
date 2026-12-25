@@ -1,11 +1,23 @@
 /* 整頁背景（電腦版左右兩側可見） */
 body {
-  background: #f9d46a url(../images/BG/pc_nav_bg.jpg) center / cover no-repeat
-    fixed;
+  background: #f9d46a;
+}
+
+/* iOS Safari 不支援 background-attachment: fixed（會重繪閃爍），
+   改用固定定位的偽元素當背景，並獨立成合成層 */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background: url(../images/BG/pc_nav_bg.jpg) center / cover no-repeat;
+  transform: translateZ(0);
+  pointer-events: none;
 }
 
 /* nav 本身高度為 0，不佔版面；錨點捲動的 offset 也就不會多扣 */
 nav {
+  -webkit-tap-highlight-color: transparent;
   position: fixed;
   top: 0;
   left: 0;
@@ -74,6 +86,9 @@ nav {
   width: 20px;
   height: 2px;
   background: #fff;
+}
+
+.nav_ready .nav_toggle span {
   transition:
     transform 0.3s,
     opacity 0.3s;
@@ -109,10 +124,14 @@ nav {
   background: rgba(255, 240, 190, 0.97);
   transform: translateY(-100%);
   visibility: hidden;
+  z-index: 1;
+}
+
+/* 頁面載入完成後才開啟動畫，避免初始載入時選單被「播放」一次收合動畫而閃爍 */
+.nav_ready .nav_menu {
   transition:
     transform 0.4s cubic-bezier(0.4, 0, 0.2, 1),
     visibility 0.4s;
-  z-index: 1;
 }
 
 .nav_menu.open {
