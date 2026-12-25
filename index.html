@@ -47,6 +47,14 @@
 
     <!-- GTM 填寫區 S -->
     <!-- GTM 填寫區 E-->
+    <!-- <script async src="https://www.googletagmanager.com/gtag/js?id=GT-5MG9KZMN"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-794SQNE5KX');
+      gtag('config', 'AW-16897420187');
+    </script> -->
 </head>
 
 <body>
@@ -416,6 +424,15 @@
     <script src="js/all.js"></script>
     <!-- JS導入 E -->
 
+    <script>
+        document.addEventListener('click', function (e) {
+        if (e.target.closest('a.offerBtn')) {
+        gtag('event', 'offer_click');   // 前往購物車
+        } else if (e.target.closest('#activity_cta a')) {
+        gtag('event', 'cta_click');     // 捲到優惠區
+        }
+    }, true);
+    </script>
 </body>
 
 </html>
