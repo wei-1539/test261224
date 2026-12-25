@@ -1,4 +1,4 @@
-// 影片接近視窗才寫入 src，避免 一進頁就抓整支 mp4
+// 影片提早 2 個 section 就寫入 src，滑到時比較不會空等
 (function () {
     const medias = document.querySelectorAll("video.lazy[data-src], iframe.lazy[data-src]");
     if (!medias.length) return;
@@ -23,16 +23,45 @@
         if (el.tagName === "VIDEO") el.load();
     };
 
+    // 從影片所在 section 往前找 2 個 section，當作開始載入的觸發點
+    const getEarlyTarget = (el) => {
+        const section = el.closest("section");
+        if (!section) return el;
+
+        let node = section;
+        for (let i = 0; i < 2; i++) {
+            let prev = node.previousElementSibling;
+            while (prev && prev.tagName !== "SECTION") prev = prev.previousElementSibling;
+            if (!prev) break;
+            node = prev;
+        }
+        return node;
+    };
+
+    const mediaByTarget = new WeakMap();
+
     const observer = new IntersectionObserver(
         (entries) => {
             entries.forEach((entry) => {
                 if (!entry.isIntersecting) return;
-                loadMedia(entry.target);
+                const media = mediaByTarget.get(entry.target);
+                if (media) loadMedia(media);
                 observer.unobserve(entry.target);
             });
         },
-        { rootMargin: "200px" }
+        { rootMargin: "80px" }
     );
 
-    medias.forEach((el) => observer.observe(el));
+    medias.forEach((el) => {
+        const target = getEarlyTarget(el);
+        mediaByTarget.set(target, el);
+
+        // 錨點直接跳到中段時，觸發點可能已在畫面上方，立刻載入
+        if (target.getBoundingClientRect().top < window.innerHeight + 80) {
+            loadMedia(el);
+            return;
+        }
+
+        observer.observe(target);
+    });
 })();
