@@ -262,8 +262,8 @@
             <div class="container relative">
                 <img class="lazy" data-src="./images/BG/bg_10.png" width="1000" height="2429">
                 <!-- 乳化技術示範影片：自動循環、無控制條、不可操作 -->
-                <video class="lazy absolute thing10-movie" data-src="./images/movie.mp4" autoplay muted loop playsinline
-                    webkit-playsinline disablepictureinpicture disableremoteplayback preload="none" tabindex="-1"
+                <video class="absolute thing10-movie" src="./images/movie.mp4" autoplay muted loop playsinline
+                    webkit-playsinline disablepictureinpicture disableremoteplayback preload="auto" tabindex="-1"
                     aria-hidden="true"></video>
             </div>
         </section>
@@ -433,7 +433,7 @@
     <!-- 其他設定 -->
     <script src="js/all.js"></script>
     <!-- JS導入 E -->
-    <!-- 放在 </body> 前 -->
+
     <script>
           document.addEventListener('click', function (e) {
             if (e.target.closest('a.offerBtn')) {

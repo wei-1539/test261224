@@ -7,7 +7,7 @@ function scrollShow(scrollID) {
     show.classList.toggle("show")
 }
 
-// bg_10 影片：lazy 載入後自動播放並循環，且維持靜音
+// bg_10 影片：進頁直接載入，自動播放並循環，且維持靜音
 (function () {
     const movie = document.querySelector(".thing10-movie");
     if (!movie) return;
@@ -25,12 +25,12 @@ function scrollShow(scrollID) {
 
     const playMovie = () => {
         armMovie();
-        if (!movie.getAttribute("src")) return;
         const playPromise = movie.play();
         if (playPromise && playPromise.catch) playPromise.catch(() => {});
     };
 
     armMovie();
+    playMovie();
 
     ["loadedmetadata", "loadeddata", "canplay", "canplaythrough"].forEach((evt) => {
         movie.addEventListener(evt, playMovie);
@@ -40,11 +40,7 @@ function scrollShow(scrollID) {
         playMovie();
     });
 
-    // lazy.js 稍後才寫入 src；進到畫面再播（Safari 離屏會暫停）
-    new MutationObserver(() => {
-        if (movie.getAttribute("src")) playMovie();
-    }).observe(movie, { attributes: true, attributeFilter: ["src"] });
-
+    // Safari 離屏會暫停，回到畫面再播
     new IntersectionObserver(
         (entries) => {
             entries.forEach((entry) => {
