@@ -1,20 +1,25 @@
 /* 收合按鈕 S */
-/* height: 0 → auto 收合：圖片高度自己算，不用逐張設定比例
-   interpolate-size 讓瀏覽器能對 auto 做動畫，高度與時間完全吻合
-   object-fit: cover + top：收合過程只是被裁切，圖片不會被壓扁 */
+/* grid 0fr → 1fr：Safari 也能對「實際高度」做過渡，不用 interpolate-size
+   內層 img 維持原高，收合時只是被裁切，不會被壓扁 */
 .close_img {
     --ease: cubic-bezier(.65, 0, .35, 1);
-    interpolate-size: allow-keywords;
+    display: grid;
+    grid-template-rows: 0fr;
     width: 100%;
-    height: 0;
     opacity: 0;
-    object-fit: cover;
-    object-position: top;
-    transition: height .6s var(--ease), opacity .45s ease;
+    overflow: hidden;
+    transition: grid-template-rows .6s var(--ease), opacity .45s ease;
+}
+
+.close_img > img {
+    min-height: 0;
+    overflow: hidden;
+    width: 100%;
+    height: auto;
 }
 
 .close_img.show {
-    height: auto;
+    grid-template-rows: 1fr;
     opacity: 1;
 }
 
