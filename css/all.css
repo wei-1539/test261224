@@ -13,6 +13,10 @@ img {
   display: block;
 }
 
+picture {
+  display: block;
+}
+
 ul,
 li {
   margin: 0;

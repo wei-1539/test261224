@@ -16,9 +16,6 @@
     <!--icon-->
     <link rel="shortcut icon" href="icon圖片">
 
-    <!-- 首屏主圖先抓，不要等 JS -->
-    <link rel="preload" as="image" href="./images/BG/bg_01.webp" fetchpriority="high">
-
     <!-- 【外部套件】CSS導入 S -->
     <!-- Google Fonts：Noto Serif TC（nav 明體） -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -96,7 +93,10 @@
     <main class="wrap">
         <section class="bg bg_01">
             <div class="container relative">
-                <img src="./images/BG/bg_01.webp" width="1000" height="1894" fetchpriority="high" alt="">
+                <picture>
+                    <source srcset="./images/BG/bg_01_SP.webp" media="(max-width: 1199px)" width="1000" height="1894">
+                    <img src="./images/BG/bg_01.webp" width="1000" height="1894" fetchpriority="high" alt="">
+                </picture>
                 <img class="absolute thing01-1" src="./images/thing01-1.png" width="471" height="187" alt="">
                 <img class="absolute thing01-2" src="./images/thing01-2.png" width="873" height="235" alt="">
                 <img class="absolute thing01-3" src="./images/thing01-3.png" width="192" height="192" alt="">
