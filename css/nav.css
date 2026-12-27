@@ -26,6 +26,11 @@ nav {
   z-index: 1000;
 }
 
+/* 電腦版才顯示的左上角 logo；手機版隱藏 */
+.nav_logo {
+  display: none;
+}
+
 /* ===== 選單內容（共用） ===== */
 .nav_list a {
   position: relative;
@@ -148,6 +153,24 @@ nav {
 @media (min-width: 1200px) {
   .nav_toggle {
     display: none;
+  }
+
+  /* 貼齊畫面左上角；寬度隨側欄縮放，矮螢幕再依 10vh 縮小 */
+  .nav_logo {
+    display: block;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: min(
+      calc((100vw - var(--w)) / 2 * 0.46),
+      calc(10vh * 667 / 281)
+    );
+    z-index: 1001;
+  }
+
+  .nav_logo img {
+    width: 100%;
+    height: auto;
   }
 
   .nav_menu {
